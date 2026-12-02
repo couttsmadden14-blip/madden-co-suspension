@@ -1,1313 +1,1195 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Madden Co Suspension | MX Bikes Setups</title>
-  <meta name="description" content="Madden Co Suspension - MX Bikes Base and Pro setups, plus free custom gear and track creation.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --red: #ed2028;
-      --red-dark: #a90e16;
-      --black: #080808;
-      --panel: #121212;
-      --panel-light: #1b1b1b;
-      --white: #f5f5f5;
-      --muted: #a1a1a1;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1150px, 92%);
-      margin: auto;
-    }
-
-    .red {
-      color: var(--red);
-    }
-
-    .section {
-      padding: 90px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .eyebrow {
-      color: var(--red);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(38px, 6vw, 58px);
-      text-transform: uppercase;
-      line-height: 1;
-      margin: 10px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 12px auto 0;
-    }
-
-    /* Navigation */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,8,8,.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--red);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    nav a {
-      color: #ccc;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    nav a:hover {
-      color: var(--red);
-    }
-
-    .nav-button {
-      background: var(--red);
-      color: white;
-      padding: 11px 17px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      color: white;
-      font-size: 27px;
-      cursor: pointer;
-    }
-
-    /* Hero */
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.73), rgba(0,0,0,.4)),
-        radial-gradient(ellipse at 80% 50%, rgba(237,32,40,.22), transparent 48%),
-        #111;
-    }
-
-    .hero::after {
-      content: "MCS";
-      position: absolute;
-      right: -30px;
-      bottom: -100px;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(220px, 35vw, 480px);
-      font-weight: 900;
-      color: rgba(255,255,255,.025);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      padding: 90px 0;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      color: white;
-      background: rgba(237,32,40,.15);
-      border: 1px solid rgba(237,32,40,.5);
-      padding: 8px 13px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(65px, 10vw, 112px);
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: .86;
-      letter-spacing: -2px;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-      display: block;
-    }
-
-    .hero p {
-      color: #c1c1c1;
-      max-width: 520px;
-      margin: 25px 0 30px;
-      font-size: 15px;
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--red);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #ff343c;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border-color: rgba(255,255,255,.3);
-      color: white;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--red);
-      color: var(--red);
-    }
-
-    /* Sponsor strip */
-
-    .sponsor-strip {
-      background: var(--red);
-      padding: 19px 0;
-      text-align: center;
-    }
-
-    .sponsor-strip h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 26px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .sponsor-strip p {
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Custom offer */
-
-    .custom-offer {
-      background: #101010;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .custom-box {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr;
-      align-items: center;
-      gap: 35px;
-      padding: 42px;
-      background:
-        linear-gradient(120deg, rgba(237,32,40,.12), transparent 65%),
-        var(--panel);
-      border: 1px solid rgba(237,32,40,.25);
-      border-radius: 8px;
-    }
-
-    .custom-box h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(36px, 5vw, 52px);
-      text-transform: uppercase;
-      line-height: 1;
-      margin: 10px 0;
-    }
-
-    .custom-box p {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 14px;
-    }
-
-    .free-label {
-      display: inline-block;
-      color: #101010;
-      background: #72e6a0;
-      border-radius: 3px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .custom-action {
-      text-align: center;
-    }
-
-    .custom-action strong {
-      display: block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 48px;
-      color: #72e6a0;
-      line-height: 1;
-      margin-bottom: 13px;
-    }
-
-    /* Services */
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .service-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 28px;
-      border-radius: 6px;
-      transition: .2s;
-    }
-
-    .service-card:hover {
-      border-color: var(--red);
-      transform: translateY(-4px);
-    }
-
-    .service-icon {
-      font-size: 28px;
-      margin-bottom: 15px;
-    }
-
-    .service-card h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 26px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Setup shop */
-
-    .setup-section {
-      background: #0d0d0d;
-    }
-
-    .setup-intro {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: -22px;
-      margin-bottom: 28px;
-    }
-
-    .setup-legend {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .base-dot {
-      background: #72e6a0;
-    }
-
-    .pro-dot {
-      background: var(--red);
-    }
-
-    .setup-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .bike-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      overflow: hidden;
-    }
-
-    .bike-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      padding: 20px 22px;
-      background: linear-gradient(100deg, #1c1c1c, #111);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .bike-card-header h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 29px;
-      text-transform: uppercase;
-    }
-
-    .bike-card-header span {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .setup-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 16px;
-    }
-
-    .setup-option {
-      background: #191919;
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: 5px;
-    }
-
-    .setup-option h4 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 22px;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .setup-option p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 13px;
-    }
-
-    .setup-price {
-      display: block;
-      font-size: 18px;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
-
-    .base-price {
-      color: #72e6a0;
-    }
-
-    .pro-price {
-      color: var(--red);
-    }
-
-    .setup-option .btn {
-      width: 100%;
-      padding: 11px 8px;
-      font-size: 10px;
-    }
-
-    .base-button {
-      background: #72e6a0;
-      color: #07150d;
-    }
-
-    .base-button:hover {
-      background: #8af0b2;
-    }
-
-    .pro-button {
-      background: var(--red);
-      color: white;
-    }
-
-    .pro-button:hover {
-      background: #ff343c;
-    }
-
-    .setup-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 25px;
-    }
-
-    /* About */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .about-visual {
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        linear-gradient(140deg, rgba(237,32,40,.22), transparent),
-        #151515;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .about-visual span {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(70px, 12vw, 130px);
-      font-weight: 900;
-      color: rgba(255,255,255,.08);
-    }
-
-    .about-copy h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 54px;
-      text-transform: uppercase;
-      line-height: 1;
-      margin: 10px 0 18px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    /* FAQ */
-
-    .faq-section {
-      background: #0d0d0d;
-    }
-
-    .faq-list {
-      max-width: 780px;
-      margin: auto;
-    }
-
-    .faq-item {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .faq-item summary {
-      cursor: pointer;
-      padding: 18px 20px;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .faq-item p {
-      padding: 0 20px 18px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Contact */
-
-    .contact-box {
-      text-align: center;
-      background:
-        radial-gradient(ellipse at center, rgba(237,32,40,.16), transparent 70%),
-        var(--panel);
-      border: 1px solid var(--border);
-      padding: 55px 25px;
-      border-radius: 8px;
-    }
-
-    .contact-box h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(42px, 7vw, 65px);
-      text-transform: uppercase;
-      line-height: 1;
-      margin: 12px 0;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 550px;
-      margin: 0 auto 24px;
-    }
-
-    /* Payment notice */
-
-    .payment-warning {
-      background: rgba(237,32,40,.12);
-      border-top: 1px solid rgba(237,32,40,.45);
-      border-bottom: 1px solid rgba(237,32,40,.45);
-      padding: 24px 0;
-      text-align: center;
-    }
-
-    .payment-warning h3 {
-      color: #ff555b;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 27px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 5px;
-    }
-
-    .payment-warning p {
-      color: #dedede;
-      font-size: 13px;
-      max-width: 720px;
-      margin: 0 auto 12px;
-    }
-
-    .square-link {
-      display: inline-block;
-      color: white;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 4px;
-      padding: 9px 14px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .square-link:hover {
-      border-color: var(--red);
-      color: #ff777c;
-    }
-
-    /* Footer */
-
-    footer {
-      background: #050505;
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-    }
-
-    .footer-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-content p {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      font-size: 12px;
-      color: #ccc;
-    }
-
-    .footer-links a:hover {
-      color: var(--red);
-    }
-
-    /* Order modal */
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(0,0,0,.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal.active {
-      display: flex;
-    }
-
-    .modal-content {
-      width: min(460px, 100%);
-      background: #151515;
-      border: 1px solid rgba(237,32,40,.5);
-      border-radius: 8px;
-      padding: 28px;
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 15px;
-      color: white;
-      background: none;
-      border: 0;
-      font-size: 26px;
-      cursor: pointer;
-    }
-
-    .modal-content h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 35px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .modal-content > p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 18px;
-    }
-
-    .order-summary {
-      background: #202020;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 15px;
-      margin-bottom: 18px;
-    }
-
-    .order-summary span {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .order-summary strong {
-      font-size: 17px;
-    }
-
-    .modal-content label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      margin: 12px 0 6px;
-    }
-
-    .modal-content input,
-    .modal-content select {
-      width: 100%;
-      padding: 12px;
-      color: white;
-      background: #090909;
-      border: 1px solid #333;
-      border-radius: 4px;
-      outline: none;
-    }
-
-    .modal-content input:focus,
-    .modal-content select:focus {
-      border-color: var(--red);
-    }
-
-    .modal-content .btn {
-      width: 100%;
-      margin-top: 18px;
-    }
-
-    .modal-small {
-      color: var(--muted);
-      font-size: 10px;
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 800px) {
-      nav {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: #090909;
-        padding: 20px 5%;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-button {
-        display: none;
-      }
-
-      .services-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .custom-box,
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .custom-action {
-        text-align: left;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .section {
-        padding: 65px 0;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      .services-grid,
-      .setup-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .setup-options {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .custom-box {
-        padding: 25px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madden Co Suspension | Christmas Sale</title>
+<meta name="description" content="Madden Co Suspension Christmas sale! Get 10% off Pro MX Bikes setups and enter our Christmas giveaway for 2 free setups.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #ed2028;
+  --red-dark: #a90e16;
+  --green: #168447;
+  --green-light: #55dc91;
+  --gold: #f3c75b;
+  --black: #080808;
+  --panel: #121212;
+  --panel-light: #1b1b1b;
+  --white: #f5f5f5;
+  --muted: #a1a1a1;
+  --border: rgba(255,255,255,.09);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.container { width: min(1150px, 92%); margin: auto; }
+.red { color: var(--red); }
+.green { color: var(--green-light); }
+.section { padding: 90px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  color: var(--green-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 6vw, 58px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+/* Christmas snow */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 150;
+  overflow: hidden;
+}
+
+.snow span {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .7;
+  font-size: 12px;
+  animation: snowfall linear infinite;
+}
+
+.snow span:nth-child(1) { left: 5%; animation-duration: 12s; }
+.snow span:nth-child(2) { left: 15%; animation-duration: 17s; animation-delay: 2s; }
+.snow span:nth-child(3) { left: 25%; animation-duration: 14s; animation-delay: 5s; }
+.snow span:nth-child(4) { left: 38%; animation-duration: 19s; animation-delay: 1s; }
+.snow span:nth-child(5) { left: 50%; animation-duration: 13s; animation-delay: 4s; }
+.snow span:nth-child(6) { left: 62%; animation-duration: 16s; animation-delay: 3s; }
+.snow span:nth-child(7) { left: 74%; animation-duration: 18s; animation-delay: 6s; }
+.snow span:nth-child(8) { left: 86%; animation-duration: 14s; animation-delay: 2s; }
+.snow span:nth-child(9) { left: 95%; animation-duration: 20s; animation-delay: 5s; }
+
+@keyframes snowfall {
+  0% { transform: translateY(-20px) translateX(0); }
+  100% { transform: translateY(110vh) translateX(45px); }
+}
+
+/* Christmas lights */
+
+.christmas-lights {
+  height: 13px;
+  background:
+    radial-gradient(circle, #ff4141 0 4px, transparent 5px) 0 0 / 55px 13px repeat-x,
+    radial-gradient(circle, #5be58a 0 4px, transparent 5px) 27px 0 / 55px 13px repeat-x,
+    #111;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* Navigation */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(85,220,145,.25);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--green-light); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+nav a:hover { color: var(--green-light); }
+
+.nav-button {
+  background: var(--green);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.72), rgba(0,0,0,.4)),
+    radial-gradient(ellipse at 80% 50%, rgba(22,132,71,.28), transparent 48%),
+    radial-gradient(ellipse at 15% 80%, rgba(237,32,40,.18), transparent 50%),
+    #111;
+}
+
+.hero::after {
+  content: "MCS";
+  position: absolute;
+  right: -30px;
+  bottom: -100px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(220px, 35vw, 480px);
+  font-weight: 900;
+  color: rgba(255,255,255,.025);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 90px 0;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: white;
+  background: rgba(22,132,71,.2);
+  border: 1px solid rgba(85,220,145,.5);
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(65px, 10vw, 112px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .86;
+  letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--green-light); display: block; }
+
+.hero p {
+  color: #c1c1c1;
+  max-width: 520px;
+  margin: 25px 0 30px;
+  font-size: 15px;
+}
+
+.button-row { display: flex; flex-wrap: wrap; gap: 13px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-primary { background: var(--green); color: white; }
+.btn-primary:hover { background: #1ba35a; transform: translateY(-2px); }
+
+.btn-outline { border-color: rgba(255,255,255,.3); color: white; }
+.btn-outline:hover { border-color: var(--green-light); color: var(--green-light); }
+
+/* Christmas sale banner */
+
+.christmas-sale {
+  padding: 30px 15px;
+  text-align: center;
+  background: linear-gradient(110deg, #8f1018, #145e36, #8f1018);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.christmas-sale .sale-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.christmas-sale h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1;
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+
+.christmas-sale h2 strong { color: var(--gold); }
+.christmas-sale p { color: white; font-size: 13px; font-weight: 600; }
+
+/* Giveaway */
+
+.giveaway {
+  padding: 48px 0;
+  background: radial-gradient(ellipse at center, rgba(243,199,91,.13), transparent 70%), #101010;
+  border-bottom: 1px solid rgba(243,199,91,.3);
+}
+
+.giveaway-box {
+  border: 1px solid rgba(243,199,91,.5);
+  border-radius: 9px;
+  padding: 35px;
+  text-align: center;
+  background: linear-gradient(130deg, rgba(22,132,71,.17), rgba(237,32,40,.13));
+}
+
+.giveaway-box .gift-icon { font-size: 42px; }
+
+.giveaway-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(35px, 6vw, 55px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.giveaway-box h2 span { color: var(--gold); }
+
+.giveaway-box p {
+  color: #ddd;
+  font-size: 14px;
+  max-width: 650px;
+  margin: 12px auto 22px;
+}
+
+.giveaway-tag {
+  display: inline-block;
+  color: #17120a;
+  background: var(--gold);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Sponsor strip */
+
+.sponsor-strip {
+  background: var(--red);
+  padding: 19px 0;
+  text-align: center;
+}
+
+.sponsor-strip h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sponsor-strip p { font-size: 12px; font-weight: 600; margin-top: 2px; }
+
+/* Custom offer */
+
+.custom-offer {
+  background: #101010;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.custom-box {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 35px;
+  padding: 42px;
+  background: linear-gradient(120deg, rgba(22,132,71,.15), transparent 65%), var(--panel);
+  border: 1px solid rgba(85,220,145,.25);
+  border-radius: 8px;
+}
+
+.custom-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 52px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.custom-box p { color: var(--muted); max-width: 620px; font-size: 14px; }
+
+.free-label {
+  display: inline-block;
+  color: #07150d;
+  background: var(--green-light);
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.custom-action { text-align: center; }
+
+.custom-action strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  color: var(--green-light);
+  line-height: 1;
+  margin-bottom: 13px;
+}
+
+/* Services */
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.service-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 6px;
+  transition: .2s;
+}
+
+.service-card:hover { border-color: var(--green-light); transform: translateY(-4px); }
+.service-icon { font-size: 28px; margin-bottom: 15px; }
+
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.service-card p { color: var(--muted); font-size: 13px; }
+
+/* Setup shop */
+
+.setup-section { background: #0d0d0d; }
+
+.setup-intro {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -22px;
+  margin-bottom: 28px;
+}
+
+.setup-legend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+.base-dot { background: var(--green-light); }
+.pro-dot { background: var(--gold); }
+
+.setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+.bike-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.bike-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 22px;
+  background: linear-gradient(100deg, #164b30, #111);
+  border-bottom: 1px solid var(--border);
+}
+
+.bike-card-header h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 29px; text-transform: uppercase; }
+.bike-card-header span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+
+.setup-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+
+.setup-option {
+  background: #191919;
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 5px;
+}
+
+.setup-option h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; text-transform: uppercase; margin-bottom: 3px; }
+.setup-option p { color: var(--muted); font-size: 11px; margin-bottom: 13px; }
+.setup-price { display: block; font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+.base-price { color: var(--green-light); }
+.pro-price { color: var(--gold); }
+.old-price { color: #888; font-size: 12px; text-decoration: line-through; margin-left: 5px; }
+.setup-option .btn { width: 100%; padding: 11px 8px; font-size: 10px; }
+.base-button { background: var(--green-light); color: #07150d; }
+.base-button:hover { background: #8af0b2; }
+.pro-button { background: #9b741f; color: white; }
+.pro-button:hover { background: #bd912d; }
+
+.setup-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 25px; }
+
+/* About */
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+.about-visual {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, rgba(22,132,71,.25), transparent), #151515;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.about-visual span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(70px, 12vw, 130px);
+  font-weight: 900;
+  color: rgba(255,255,255,.08);
+}
+
+.about-copy h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 54px; text-transform: uppercase; line-height: 1; margin: 10px 0 18px; }
+.about-copy p { color: var(--muted); font-size: 14px; margin-bottom: 15px; }
+
+/* FAQ */
+
+.faq-section { background: #0d0d0d; }
+.faq-list { max-width: 780px; margin: auto; }
+
+.faq-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.faq-item summary { cursor: pointer; padding: 18px 20px; font-weight: 800; font-size: 13px; }
+.faq-item p { padding: 0 20px 18px; color: var(--muted); font-size: 13px; }
+
+/* Contact */
+
+.contact-box {
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(22,132,71,.17), transparent 70%), var(--panel);
+  border: 1px solid var(--border);
+  padding: 55px 25px;
+  border-radius: 8px;
+}
+
+.contact-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(42px, 7vw, 65px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.contact-box p { color: var(--muted); font-size: 14px; max-width: 550px; margin: 0 auto 24px; }
+
+/* Payment notice */
+
+.payment-warning {
+  background: rgba(237,32,40,.12);
+  border-top: 1px solid rgba(237,32,40,.45);
+  border-bottom: 1px solid rgba(237,32,40,.45);
+  padding: 24px 0;
+  text-align: center;
+}
+
+.payment-warning h3 {
+  color: #ff555b;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 27px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.payment-warning p { color: #dedede; font-size: 13px; max-width: 720px; margin: 0 auto 12px; }
+
+/* Footer */
+
+footer { background: #050505; border-top: 1px solid var(--border); padding: 28px 0; }
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-content p { color: var(--muted); font-size: 11px; }
+.footer-links { display: flex; gap: 18px; font-size: 12px; color: #ccc; }
+.footer-links a:hover { color: var(--green-light); }
+
+/* Order modal */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  width: min(460px, 100%);
+  background: #151515;
+  border: 1px solid rgba(85,220,145,.5);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.modal-content h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 35px; text-transform: uppercase; margin-bottom: 6px; }
+.modal-content > p { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+
+.order-summary {
+  background: #202020;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 18px;
+}
+
+.order-summary span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.order-summary strong { font-size: 17px; }
+
+.modal-content label { display: block; font-size: 11px; font-weight: 800; margin: 12px 0 6px; }
+
+.modal-content input, .modal-content select {
+  width: 100%;
+  padding: 12px;
+  color: white;
+  background: #090909;
+  border: 1px solid #333;
+  border-radius: 4px;
+  outline: none;
+}
+
+.modal-content input:focus, .modal-content select:focus { border-color: var(--green-light); }
+.modal-content .btn { width: 100%; margin-top: 18px; }
+.modal-small { color: var(--muted); font-size: 10px; text-align: center; margin-top: 12px; }
+
+@media (max-width: 800px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: #090909;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav.open { display: flex; }
+  .menu-toggle { display: block; }
+  .nav-button { display: none; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .custom-box, .about-grid { grid-template-columns: 1fr; }
+  .custom-action { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .section { padding: 65px 0; }
+  .hero { min-height: 570px; }
+  .services-grid, .setup-grid { grid-template-columns: 1fr; }
+  .setup-options { grid-template-columns: 1fr 1fr; }
+  .custom-box { padding: 25px; }
+  .giveaway-box { padding: 25px 17px; }
+
+  .footer-content { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container navbar">
-      <a href="#home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
+<div class="snow" aria-hidden="true">
+  <span>❄</span><span>❅</span><span>❄</span>
+  <span>❅</span><span>❄</span><span>❅</span>
+  <span>❄</span><span>❅</span><span>❄</span>
+</div>
 
-      <nav id="navMenu">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#setups">Setups</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<div class="christmas-lights"></div>
 
-      <a class="nav-button" href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener">JOIN DISCORD</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    </div>
-  </header>
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-tag">MX BIKES PERFORMANCE</div>
-          <h1>BUILT TO <span>PERFORM.</span></h1>
-          <p>
-            Welcome to Madden Co Suspension. Find MX and SX setups for your
-            favourite bikes, or contact us about custom creations.
-          </p>
-          <div class="button-row">
-            <a href="#setups" class="btn btn-primary">SHOP SETUPS</a>
-            <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn btn-outline">JOIN DISCORD</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#setups">Setups</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-    <section class="sponsor-strip">
-      <div class="container">
-        <h3>WE'RE LOOKING FOR SPONSORS!</h3>
-        <p>Interested in supporting Madden Co Suspension? Get in touch through our Discord.</p>
-      </div>
-    </section>
+    <a class="nav-button" href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">JOIN DISCORD</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
 
-    <section class="section custom-offer">
-      <div class="container">
-        <div class="custom-box">
-          <div>
-            <span class="free-label">100% FREE</span>
-            <h2>WANT CUSTOM GEAR OR TRACKS?</h2>
-            <p>
-              I can make custom gear and tracks for you for free! I'm practising
-              and improving my skills, so I'm looking for people who want custom
-              creations. Message me on Discord with your ideas.
-            </p>
-          </div>
-          <div class="custom-action">
-            <strong>FREE</strong>
-            <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn btn-primary">REQUEST CUSTOM WORK</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<main>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">WHAT WE OFFER</span>
-          <h2>OUR <span class="red">SERVICES</span></h2>
-          <p>Helping you get more out of your MX Bikes experience.</p>
-        </div>
-
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-icon">🏁</div>
-            <h3>MX Setups</h3>
-            <p>Bike setups made for motocross tracks and riding.</p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon">⚡</div>
-            <h3>SX Setups</h3>
-            <p>Setups made with supercross riding in mind.</p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon">🎨</div>
-            <h3>Custom Creations</h3>
-            <p>Ask about custom gear and tracks. Custom practice requests are free.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section setup-section" id="setups">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">FIND YOUR SETUP</span>
-          <h2>THE SETUP <span class="red">SHOP</span></h2>
-          <p>Choose your bike brand and select a Base or Pro setup.</p>
-        </div>
-
-        <p class="setup-intro">
-          Every listed brand has both MX and SX options in Base and Pro categories.
-        </p>
-
-        <div class="setup-legend">
-          <div class="legend-item">
-            <span class="legend-dot base-dot"></span>
-            BASE SETUPS — FREE
-          </div>
-          <div class="legend-item">
-            <span class="legend-dot pro-dot"></span>
-            PRO SETUPS — $5 CAD
-          </div>
-        </div>
-
-        <div class="setup-grid" id="setupGrid"></div>
-
-        <p class="setup-note">
-          Select an option to request it through Discord. Pro setups are $5 CAD.
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-visual">
-          <span>MCS</span>
-        </div>
-
-        <div class="about-copy">
-          <span class="eyebrow">ABOUT THE BRAND</span>
-          <h2>ABOUT <span class="red">MADDEN CO</span></h2>
-          <p>
-            Madden Co Suspension is focused on creating MX Bikes setups and
-            custom content for the MX Bikes community.
-          </p>
-          <p>
-            I'm also working on improving my track and gear creation skills.
-            That's why I'm offering custom gear and track requests for free
-            while I practise.
-          </p>
-          <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn btn-primary">CONNECT WITH US</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq-section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">NEED TO KNOW</span>
-          <h2>FREQUENTLY ASKED <span class="red">QUESTIONS</span></h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What is the difference between Base and Pro setups?</summary>
-            <p>Base setups are free. Pro setups are the paid setup option and cost $5 CAD.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Are both MX and SX setups available?</summary>
-            <p>Yes. Both Base and Pro categories have MX and SX options for each listed bike brand.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>How do I request a setup?</summary>
-            <p>Select the setup you want in the shop. The order window will show your selection and take you to our Discord to arrange the request.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Are custom tracks and gear really free?</summary>
-            <p>Yes! Custom gear and track requests are free while I practise and improve my creation skills.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <span class="eyebrow">LET'S CONNECT</span>
-          <h2>JOIN THE <span class="red">COMMUNITY</span></h2>
-          <p>
-            Have a question, want to request a setup, or interested in custom
-            gear and tracks? Join the Madden Co Suspension Discord.
-          </p>
-          <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn btn-primary">JOIN OUR DISCORD</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <section class="payment-warning" aria-label="Payment warning">
-    <div class="container">
-      <h3>⚠ Payment Currently Unavailable</h3>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">🎄 MADDEN CO CHRISTMAS SPECIAL 🎄</div>
+      <h1>BUILT TO <span>PERFORM.</span></h1>
       <p>
-        Online payment is down at the moment. Please message me on Discord
-        to figure out another payment option before placing a paid order.
+        Welcome to Madden Co Suspension. Find MX and SX setups for your
+        favourite bikes, or contact us about custom creations.
+        Celebrate Christmas with our special setup sale!
       </p>
-      <a class="square-link" href="https://square.link/u/LAzqojkX" target="_blank" rel="noopener">
-        Square Payment Link (Currently Unavailable)
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container footer-content">
-      <a href="#home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
-      <p>© <span id="year"></span> Madden Co Suspension. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#setups">Setups</a>
-        <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener">Discord</a>
+      <div class="button-row">
+        <a href="#setups" class="btn btn-primary">SHOP SETUPS</a>
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-outline">JOIN DISCORD</a>
       </div>
-    </div>
-  </footer>
-
-  <!-- Setup request window -->
-
-  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-
-      <h2 id="modalTitle">REQUEST A SETUP</h2>
-      <p>Check your selection below, then continue to Discord to arrange your request.</p>
-
-      <div class="order-summary">
-        <span>Your selection</span>
-        <strong id="selectedSetup">Setup</strong>
-        <span style="margin-top:10px;">Price</span>
-        <strong id="selectedPrice">FREE</strong>
-      </div>
-
-      <label for="engineSize">Bike / engine size</label>
-      <select id="engineSize">
-        <option value="125cc">125cc</option>
-        <option value="250cc">250cc</option>
-        <option value="250 2T">250 2T</option>
-        <option value="450cc">450cc</option>
-      </select>
-
-      <label for="customerName">Your name (optional)</label>
-      <input id="customerName" type="text" placeholder="Enter your name">
-
-      <label for="customerEmail">Email (optional)</label>
-      <input id="customerEmail" type="email" placeholder="Enter your email">
-
-      <a class="btn btn-primary" id="squareOrderButton" href="https://square.link/u/LAzqojkX" target="_blank" rel="noopener">PAY WITH SQUARE — $5 CAD</a>
-      <button class="btn btn-outline" id="discordOrderButton" type="button">MESSAGE ON DISCORD</button>
-
-      <p class="modal-small" id="paymentModalNote">
-        Square checkout is available to try for Pro setups. If payment is not
-        working, message me on Discord to arrange another payment option.
-      </p>
     </div>
   </div>
+</section>
 
-  <script>
-    const discordLink = "https://discord.gg/fZJwkmnrM";
-    const squarePaymentLink = "https://square.link/u/LAzqojkX";
+<section class="christmas-sale">
+  <div class="container">
+    <div class="sale-label">🎅 MADDEN CO CHRISTMAS SALE 🎅</div>
+    <h2>GET <strong>10% OFF</strong> PRO SETUPS</h2>
+    <p>Christmas special pricing — Pro setups now just $4.50 CAD instead of $5.00 CAD!</p>
+  </div>
+</section>
 
-    const bikeBrands = [
-      "KTM",
-      "Yamaha",
-      "Honda",
-      "Kawasaki",
-      "Suzuki",
-      "Husqvarna",
-      "GasGas",
-      "Beta",
-      "Stark Varg"
-    ];
+<section class="giveaway" id="giveaway">
+  <div class="container">
+    <div class="giveaway-box">
+      <div class="gift-icon">🎁</div>
+      <span class="giveaway-tag">CHRISTMAS GIVEAWAY</span>
+      <h2>WE'RE GIVING AWAY <span>2 SETUPS!</span></h2>
+      <p>
+        We're giving away 2 free setups for Christmas! Want a chance to win?
+        Head over to our Discord server and go to the giveaway channel to
+        enter. Tell us which setup you want and why you deserve to win.
+        On December 10th, we'll pick two winners. Good luck and Merry Christmas!
+      </p>
+      <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">ENTER ON DISCORD</a>
+    </div>
+  </div>
+</section>
 
-    const setupGrid = document.getElementById("setupGrid");
-    const orderModal = document.getElementById("orderModal");
-    document.getElementById("squareOrderButton").href = squarePaymentLink;
+<section class="sponsor-strip">
+  <div class="container">
+    <h3>WE'RE LOOKING FOR SPONSORS!</h3>
+    <p>Interested in supporting Madden Co Suspension? Get in touch through our Discord.</p>
+  </div>
+</section>
 
-    let currentSelection = null;
+<section class="section custom-offer">
+  <div class="container">
+    <div class="custom-box">
+      <div>
+        <span class="free-label">100% FREE</span>
+        <h2>WANT CUSTOM GEAR OR TRACKS?</h2>
+        <p>
+          I can make custom gear and tracks for you for free! I'm practising
+          and improving my skills, so I'm looking for people who want custom
+          creations. Message me on Discord with your ideas.
+        </p>
+      </div>
+      <div class="custom-action">
+        <strong>FREE</strong>
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">REQUEST CUSTOM WORK</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    // Create all bike setup cards.
-    bikeBrands.forEach(brand => {
-      const card = document.createElement("article");
-      card.className = "bike-card";
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT WE OFFER</span>
+      <h2>OUR <span class="green">SERVICES</span></h2>
+      <p>Helping you get more out of your MX Bikes experience.</p>
+    </div>
 
-      card.innerHTML = `
-        <div class="bike-card-header">
-          <h3>${brand}</h3>
-          <span>MX BIKES</span>
-        </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏁</div>
+        <h3>MX Setups</h3>
+        <p>Bike setups made for motocross tracks and riding.</p>
+      </div>
 
-        <div class="setup-options">
-          <div class="setup-option">
-            <h4>Base MX</h4>
-            <p>Free motocross setup</p>
-            <strong class="setup-price base-price">FREE</strong>
-            <button class="btn base-button" data-brand="${brand}" data-type="MX" data-level="Base" data-price="FREE">
-              GET BASE
-            </button>
-          </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>SX Setups</h3>
+        <p>Setups made with supercross riding in mind.</p>
+      </div>
 
-          <div class="setup-option">
-            <h4>Base SX</h4>
-            <p>Free supercross setup</p>
-            <strong class="setup-price base-price">FREE</strong>
-            <button class="btn base-button" data-brand="${brand}" data-type="SX" data-level="Base" data-price="FREE">
-              GET BASE
-            </button>
-          </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Custom Creations</h3>
+        <p>Ask about custom gear and tracks. Custom practice requests are free.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <div class="setup-option">
-            <h4>Pro MX</h4>
-            <p>Pro motocross setup</p>
-            <strong class="setup-price pro-price">$5 CAD</strong>
-            <button class="btn pro-button" data-brand="${brand}" data-type="MX" data-level="Pro" data-price="$5 CAD">
-              GET PRO
-            </button>
-          </div>
+<section class="section setup-section" id="setups">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">🎄 CHRISTMAS SPECIAL 🎄</span>
+      <h2>THE SETUP <span class="green">SHOP</span></h2>
+      <p>Choose your bike brand and select a Base or discounted Pro setup.</p>
+    </div>
 
-          <div class="setup-option">
-            <h4>Pro SX</h4>
-            <p>Pro supercross setup</p>
-            <strong class="setup-price pro-price">$5 CAD</strong>
-            <button class="btn pro-button" data-brand="${brand}" data-type="SX" data-level="Pro" data-price="$5 CAD">
-              GET PRO
-            </button>
-          </div>
-        </div>
-      `;
+    <p class="setup-intro">
+      Every listed brand has both MX and SX options in Base and Pro categories.
+    </p>
 
-      setupGrid.appendChild(card);
-    });
+    <div class="setup-legend">
+      <div class="legend-item">
+        <span class="legend-dot base-dot"></span>
+        BASE SETUPS — FREE
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot pro-dot"></span>
+        PRO SETUPS — $4.50 CAD
+      </div>
+    </div>
 
-    // Open the request window with the selected setup.
-    setupGrid.addEventListener("click", event => {
-      const button = event.target.closest("button[data-brand]");
-      if (!button) return;
+    <div class="setup-grid" id="setupGrid"></div>
 
-      currentSelection = {
-        brand: button.dataset.brand,
-        type: button.dataset.type,
-        level: button.dataset.level,
-        price: button.dataset.price
-      };
+    <p class="setup-note">
+      🎄 Christmas sale: all Pro setups are 10% off. Message us on Discord to arrange payment.
+    </p>
+  </div>
+</section>
 
-      const engineSizeSelect = document.getElementById("engineSize");
-      const isStarkVarg = currentSelection.brand === "Stark Varg";
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-visual">
+      <span>MCS</span>
+    </div>
 
-      engineSizeSelect.innerHTML = isStarkVarg
-        ? '<option value="Stark Varg (Electric)">Stark Varg (Electric)</option>'
-        : '<option value="125cc">125cc</option><option value="250cc">250cc</option><option value="250 2T">250 2T</option><option value="450cc">450cc</option>';
+    <div class="about-copy">
+      <span class="eyebrow">ABOUT THE BRAND</span>
+      <h2>ABOUT <span class="green">MADDEN CO</span></h2>
+      <p>
+        Madden Co Suspension is focused on creating MX Bikes setups and
+        custom content for the MX Bikes community.
+      </p>
+      <p>
+        I'm also working on improving my track and gear creation skills.
+        That's why I'm offering custom gear and track requests for free
+        while I practise.
+      </p>
+      <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">CONNECT WITH US</a>
+    </div>
+  </div>
+</section>
 
-      document.getElementById("selectedSetup").textContent =
-        `${currentSelection.brand} ${currentSelection.level} ${currentSelection.type}`;
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">NEED TO KNOW</span>
+      <h2>FREQUENTLY ASKED <span class="green">QUESTIONS</span></h2>
+    </div>
 
-      document.getElementById("selectedPrice").textContent =
-        currentSelection.price;
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What's the difference between Base and Pro setups?</summary>
+        <p>
+          Base setups are free and still provide a good setup for your bike.
+          Pro setups are a step up, with more attention to detail and tuning
+          to help improve your riding experience. Base setups aren't quite
+          as refined as Pro setups, but they're still a solid option if you
+          don't want to spend money.
+        </p>
+      </details>
 
-      const squareButton = document.getElementById("squareOrderButton");
-      const paymentNote = document.getElementById("paymentModalNote");
-      const isPro = currentSelection.level === "Pro";
+      <details class="faq-item">
+        <summary>Are both MX and SX setups available?</summary>
+        <p>Yes. Both Base and Pro categories have MX and SX options for each listed bike brand.</p>
+      </details>
 
-      squareButton.style.display = isPro ? "flex" : "none";
+      <details class="faq-item">
+        <summary>How do I request a setup?</summary>
+        <p>Select the setup you want in the shop. The order window will show your selection and take you to our Discord to arrange the request.</p>
+      </details>
 
-      paymentNote.textContent = isPro
-        ? "Use the Square button to try checkout for this $5 CAD Pro setup. If payment is down or the link does not work, message me on Discord to arrange another payment option."
-        : "This Base setup is free. Message me on Discord to request it.";
+      <details class="faq-item">
+        <summary>Are custom tracks and gear really free?</summary>
+        <p>Yes! Custom gear and track requests are free while I practise and improve my creation skills.</p>
+      </details>
 
-      orderModal.classList.add("active");
-    });
+      <details class="faq-item">
+        <summary>How do I enter the Christmas giveaway?</summary>
+        <p>Join our Discord server and go to the giveaway channel. Enter which setup you want and explain why you'd like to win. Two winners will be selected on December 10th.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-    // Continue to Discord with the selection ready to copy.
-    document.getElementById("discordOrderButton").addEventListener("click", () => {
-      if (!currentSelection) return;
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <span class="eyebrow">LET'S CONNECT</span>
+      <h2>JOIN THE <span class="green">COMMUNITY</span></h2>
+      <p>
+        Have a question, want to request a setup, or interested in custom
+        gear and tracks? Join the Madden Co Suspension Discord.
+      </p>
+      <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">JOIN OUR DISCORD</a>
+    </div>
+  </div>
+</section>
 
-      const name = document.getElementById("customerName").value.trim();
-      const email = document.getElementById("customerEmail").value.trim();
-      const engineSize = document.getElementById("engineSize").value;
+</main>
 
-      const orderText =
-        `Madden Co Suspension setup request\n` +
-        `Bike brand: ${currentSelection.brand}\n` +
-        `Bike / engine size: ${engineSize}\n` +
-        `Setup: ${currentSelection.level} ${currentSelection.type}\n` +
-        `Price: ${currentSelection.price}\n` +
-        `Name: ${name || "Not provided"}\n` +
-        `Email: ${email || "Not provided"}`;
+<section class="payment-warning" aria-label="Payment warning">
+  <div class="container">
+    <h3>⚠ ONLINE PAYMENT CURRENTLY UNAVAILABLE</h3>
+    <p>
+      Christmas Pro setups are discounted to $4.50 CAD.
+      Online payment is currently unavailable, so message me on Discord
+      to arrange payment before placing a paid order.
+    </p>
+    <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">ARRANGE PAYMENT ON DISCORD</a>
+  </div>
+</section>
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(orderText).catch(() => {});
-      }
+<footer>
+  <div class="container footer-content">
+    <a href="#home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
+    <p>© <span id="year"></span> Madden Co Suspension. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#setups">Setups</a>
+      <a href="#giveaway">Giveaway</a>
+      <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+</footer>
 
-      window.open(discordLink, "_blank", "noopener");
-      orderModal.classList.remove("active");
-    });
+<!-- Setup request window -->
 
-    // Close the request window.
-    document.getElementById("modalClose").addEventListener("click", () => {
-      orderModal.classList.remove("active");
-    });
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
 
-    orderModal.addEventListener("click", event => {
-      if (event.target === orderModal) {
-        orderModal.classList.remove("active");
-      }
-    });
+    <h2 id="modalTitle">REQUEST A SETUP</h2>
+    <p>Check your selection below, then continue to Discord to arrange your request.</p>
 
-    // Mobile navigation.
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("navMenu").classList.toggle("open");
-    });
+    <div class="order-summary">
+      <span>Your selection</span>
+      <strong id="selectedSetup">Setup</strong>
+      <span style="margin-top:10px;">Price</span>
+      <strong id="selectedPrice">FREE</strong>
+    </div>
 
-    document.querySelectorAll("#navMenu a").forEach(link => {
-      link.addEventListener("click", () => {
-        document.getElementById("navMenu").classList.remove("open");
-      });
-    });
+    <label for="engineSize">Bike / engine size</label>
+    <select id="engineSize">
+      <option value="125cc">125cc</option>
+      <option value="250cc">250cc</option>
+      <option value="250 2T">250 2T</option>
+      <option value="450cc">450cc</option>
+    </select>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+    <label for="customerName">Your name (optional)</label>
+    <input id="customerName" type="text" placeholder="Enter your name">
+
+    <label for="customerEmail">Email (optional)</label>
+    <input id="customerEmail" type="email" placeholder="Enter your email">
+
+    <button class="btn btn-primary" id="discordOrderButton" type="button">MESSAGE ON DISCORD</button>
+
+    <p class="modal-small" id="paymentModalNote">
+      Pro setup payment is currently arranged through Discord.
+    </p>
+  </div>
+</div>
+
+<script>
+const discordLink = "https://discord.gg/ghaRg8ARD";
+
+const bikeBrands = [
+  "KTM",
+  "Yamaha",
+  "Honda",
+  "Kawasaki",
+  "Suzuki",
+  "Husqvarna",
+  "GasGas",
+  "Beta",
+  "Stark Varg"
+];
+
+const setupGrid = document.getElementById("setupGrid");
+const orderModal = document.getElementById("orderModal");
+
+let currentSelection = null;
+
+const CHRISTMAS_PRO_PRICE = "$4.50 CAD";
+
+// Create all bike setup cards.
+bikeBrands.forEach(brand => {
+  const card = document.createElement("article");
+  card.className = "bike-card";
+
+  card.innerHTML = `
+    <div class="bike-card-header">
+      <h3>${brand}</h3>
+      <span>MX BIKES</span>
+    </div>
+
+    <div class="setup-options">
+      <div class="setup-option">
+        <h4>Base MX</h4>
+        <p>Free motocross setup</p>
+        <strong class="setup-price base-price">FREE</strong>
+        <button class="btn base-button" data-brand="${brand}" data-type="MX" data-level="Base">
+          GET BASE
+        </button>
+      </div>
+
+      <div class="setup-option">
+        <h4>Base SX</h4>
+        <p>Free supercross setup</p>
+        <strong class="setup-price base-price">FREE</strong>
+        <button class="btn base-button" data-brand="${brand}" data-type="SX" data-level="Base">
+          GET BASE
+        </button>
+      </div>
+
+      <div class="setup-option">
+        <h4>Pro MX</h4>
+        <p>Christmas Pro motocross setup</p>
+        <strong class="setup-price pro-price">
+          $4.50 CAD <span class="old-price">$5.00</span>
+        </strong>
+        <button class="btn pro-button" data-brand="${brand}" data-type="MX" data-level="Pro">
+          GET PRO
+        </button>
+      </div>
+
+      <div class="setup-option">
+        <h4>Pro SX</h4>
+        <p>Christmas Pro supercross setup</p>
+        <strong class="setup-price pro-price">
+          $4.50 CAD <span class="old-price">$5.00</span>
+        </strong>
+        <button class="btn pro-button" data-brand="${brand}" data-type="SX" data-level="Pro">
+          GET PRO
+        </button>
+      </div>
+    </div>
+  `;
+
+  setupGrid.appendChild(card);
+});
+
+// Open the request window with the selected setup.
+setupGrid.addEventListener("click", event => {
+  const button = event.target.closest("button[data-brand]");
+  if (!button) return;
+
+  currentSelection = {
+    brand: button.dataset.brand,
+    type: button.dataset.type,
+    level: button.dataset.level
+  };
+
+  const engineSizeSelect = document.getElementById("engineSize");
+  const isStarkVarg = currentSelection.brand === "Stark Varg";
+
+  engineSizeSelect.innerHTML = isStarkVarg
+    ? '<option value="Stark Varg (Electric)">Stark Varg (Electric)</option>'
+    : '<option value="125cc">125cc</option><option value="250cc">250cc</option><option value="250 2T">250 2T</option><option value="450cc">450cc</option>';
+
+  document.getElementById("selectedSetup").textContent =
+    `${currentSelection.brand} ${currentSelection.level} ${currentSelection.type}`;
+
+  const isPro = currentSelection.level === "Pro";
+
+  document.getElementById("selectedPrice").textContent =
+    isPro ? CHRISTMAS_PRO_PRICE : "FREE";
+
+  document.getElementById("paymentModalNote").textContent = isPro
+    ? "🎄 Christmas discount applied! Your Pro setup is $4.50 CAD instead of $5.00 CAD. Message on Discord to arrange payment."
+    : "This Base setup is free. Message me on Discord to request it.";
+
+  orderModal.classList.add("active");
+});
+
+// Continue to Discord with the selection ready to copy.
+document.getElementById("discordOrderButton").addEventListener("click", () => {
+  if (!currentSelection) return;
+
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const engineSize = document.getElementById("engineSize").value;
+
+  const isPro = currentSelection.level === "Pro";
+  const price = isPro ? CHRISTMAS_PRO_PRICE : "FREE";
+
+  const orderText =
+    `Madden Co Suspension setup request\n` +
+    `Bike brand: ${currentSelection.brand}\n` +
+    `Bike / engine size: ${engineSize}\n` +
+    `Setup: ${currentSelection.level} ${currentSelection.type}\n` +
+    `Price: ${price}\n` +
+    (isPro ? `Christmas discount: 10% off\n` : "") +
+    `Name: ${name || "Not provided"}\n` +
+    `Email: ${email || "Not provided"}`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(orderText).catch(() => {});
+  }
+
+  window.open(discordLink, "_blank", "noopener");
+  orderModal.classList.remove("active");
+});
+
+// Close the request window.
+document.getElementById("modalClose").addEventListener("click", () => {
+  orderModal.classList.remove("active");
+});
+
+orderModal.addEventListener("click", event => {
+  if (event.target === orderModal) {
+    orderModal.classList.remove("active");
+  }
+});
+
+// Mobile navigation.
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navMenu").classList.toggle("open");
+});
+
+document.querySelectorAll("#navMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navMenu").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
+```
