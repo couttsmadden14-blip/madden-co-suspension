@@ -1,49 +1,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Madden Co Suspension</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Madden co suspension</title>
+<meta name="description" content="Madden Co Suspension provides MX and SX setups and custom content for MX Bikes.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #080808;
-  --panel: #111111;
-  --panel-light: #191919;
-  --border: #292929;
-  --text: #f5f5f5;
-  --muted: #999999;
-  --red: #ffffff;
-  --red-dark: #d7d7d7;
-  --green: #ffffff;
+  --red: #f2f2f2;
+  --red-dark: #bdbdbd;
+  --green: #f2f2f2;
   --green-light: #ffffff;
-  --gold: #ffffff;
+  --gold: #bdbdbd;
+  --black: #080808;
+  --panel: #121212;
+  --panel-light: #1b1b1b;
+  --white: #f5f5f5;
+  --muted: #a1a1a1;
+  --border: rgba(255,255,255,.09);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 92px; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--black);
+  color: var(--white);
   font-family: 'Inter', sans-serif;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
-.container { width: min(1160px, 90%); margin: auto; }
+button { font: inherit; }
+
+.container { width: min(1150px, 92%); margin: auto; }
+.red { color: var(--red); }
+.green { color: var(--green-light); }
+.section { padding: 90px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  color: var(--green-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 6vw, 58px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+/* Navigation */
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
   background: rgba(8,8,8,.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.16);
 }
 
 .navbar {
@@ -51,18 +89,19 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 20px;
 }
 
 .logo {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 900;
-  letter-spacing: .5px;
+  letter-spacing: 1px;
+  text-transform: none;
   white-space: nowrap;
 }
 
-.logo span { color: #bdbdbd; }
+.logo span { color: var(--green-light); }
 
 nav {
   display: flex;
@@ -71,39 +110,33 @@ nav {
 }
 
 nav a {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #bcbcbc;
-  transition: color .2s ease;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
 }
 
-nav a:hover, nav a.active { color: white; }
+nav a:hover { color: var(--green-light); }
 
 .nav-button {
-  border: 1px solid white;
-  background: white;
-  color: #080808;
-  padding: 11px 15px;
-  border-radius: 3px;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .5px;
-  cursor: pointer;
-  white-space: nowrap;
+  background: var(--green);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
 }
-
-.nav-button:hover { background: #d8d8d8; }
 
 .menu-toggle {
   display: none;
-  color: white;
   background: none;
   border: 0;
-  font-size: 25px;
+  color: white;
+  font-size: 27px;
   cursor: pointer;
 }
+
+/* Hero */
 
 .hero {
   min-height: 650px;
@@ -112,149 +145,168 @@ nav a:hover, nav a.active { color: white; }
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 45%, rgba(255,255,255,.09), transparent 40%),
-    linear-gradient(110deg, #080808 30%, #151515 100%);
+    linear-gradient(90deg, rgba(0,0,0,.96), rgba(0,0,0,.72), rgba(0,0,0,.4)),
+    radial-gradient(ellipse at 80% 50%, rgba(255,255,255,.10), transparent 48%),
+    radial-gradient(ellipse at 15% 80%, rgba(255,255,255,.05), transparent 50%),
+    #111;
 }
 
 .hero::after {
   content: "MCS";
   position: absolute;
-  right: -20px;
-  bottom: -95px;
+  right: -30px;
+  bottom: -100px;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(250px, 40vw, 600px);
+  font-size: clamp(220px, 35vw, 480px);
   font-weight: 900;
   color: rgba(255,255,255,.025);
   line-height: 1;
   pointer-events: none;
 }
 
-.hero-content { position: relative; z-index: 2; max-width: 760px; }
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 90px 0;
+}
 
 .hero-tag {
   display: inline-block;
-  border: 1px solid rgba(255,255,255,.3);
-  padding: 8px 12px;
-  font-size: 10px;
-  font-weight: 900;
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 22px;
 }
 
 .hero h1 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(65px, 11vw, 130px);
+  font-size: clamp(65px, 10vw, 112px);
   font-weight: 900;
-  line-height: .82;
-  letter-spacing: -2px;
   text-transform: uppercase;
-  margin-bottom: 25px;
+  line-height: .86;
+  letter-spacing: -2px;
 }
 
-.hero h1 span { display: block; color: #aaa; }
+.hero h1 span { color: var(--green-light); display: block; }
 
 .hero p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 540px;
-  margin-bottom: 30px;
+  color: #c1c1c1;
+  max-width: 520px;
+  margin: 25px 0 30px;
+  font-size: 15px;
 }
 
-.button-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.button-row { display: flex; flex-wrap: wrap; gap: 13px; }
 
 .btn {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  padding: 14px 21px;
-  border-radius: 3px;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 4px;
   border: 1px solid transparent;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  font-size: 12px;
+  font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: .5px;
   cursor: pointer;
-  transition: .2s ease;
+  transition: .2s;
 }
 
-.btn-primary { background: white; color: #080808; }
+.btn-primary { background: #f2f2f2; color: #080808; }
 .btn-primary:hover { background: #d8d8d8; transform: translateY(-2px); }
 
-.btn-outline {
-  color: white;
-  border-color: #555;
-  background: transparent;
-}
+.btn-outline { border-color: rgba(255,255,255,.3); color: white; }
+.btn-outline:hover { border-color: var(--green-light); color: var(--green-light); }
 
-.btn-outline:hover { border-color: white; background: rgba(255,255,255,.06); }
+/* Sponsor strip */
 
 .sponsor-strip {
-  padding: 25px 0;
+  background: #f2f2f2;
+  color: #080808;
+  padding: 19px 0;
   text-align: center;
-  background: #111;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
 .sponsor-strip h3 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 25px;
+  font-size: 26px;
+  text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-.sponsor-strip p { color: var(--muted); font-size: 12px; margin-top: 5px; }
+.sponsor-strip p { font-size: 12px; font-weight: 600; margin-top: 2px; }
 
-.section { padding: 90px 0; }
+/* Custom offer */
 
-.section-heading { text-align: center; margin-bottom: 45px; }
-
-.eyebrow {
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: #aaa;
-  text-transform: uppercase;
+.custom-offer {
+  background: #101010;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-.section-heading h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(43px, 7vw, 70px);
-  line-height: 1;
-  text-transform: uppercase;
-  margin: 12px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  max-width: 600px;
-  margin: auto;
-  line-height: 1.7;
-}
-
-.green { color: #aaa; }
-
-.services-grid {
+.custom-box {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 35px;
+  padding: 42px;
+  background: linear-gradient(120deg, rgba(255,255,255,.07), transparent 65%), var(--panel);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 8px;
 }
+
+.custom-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 52px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.custom-box p { color: var(--muted); max-width: 620px; font-size: 14px; }
+
+.free-label {
+  display: inline-block;
+  color: #080808;
+  background: #f2f2f2;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.custom-action { text-align: center; }
+
+.custom-action strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  color: var(--green-light);
+  line-height: 1;
+  margin-bottom: 13px;
+}
+
+/* Services */
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
 .service-card {
-  padding: 28px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 5px;
-  transition: .25s ease;
+  padding: 28px;
+  border-radius: 6px;
+  transition: .2s;
 }
 
-.service-card:hover {
-  transform: translateY(-5px);
-  border-color: #777;
-}
-
-.service-icon { font-size: 29px; margin-bottom: 18px; }
+.service-card:hover { border-color: var(--green-light); transform: translateY(-4px); }
+.service-icon { font-size: 28px; margin-bottom: 15px; }
 
 .service-card h3 {
   font-family: 'Barlow Condensed', sans-serif;
@@ -263,175 +315,114 @@ nav a:hover, nav a.active { color: white; }
   margin-bottom: 8px;
 }
 
-.service-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
+.service-card p { color: var(--muted); font-size: 13px; }
 
-.custom-offer { padding-top: 25px; }
+/* Setup shop */
 
-.custom-box {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 30px;
-  align-items: center;
-  padding: 40px;
-  background: linear-gradient(120deg, #171717, #0b0b0b);
-  border: 1px solid #333;
-  border-radius: 7px;
-}
-
-.custom-box h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(35px, 5vw, 55px);
-  line-height: .95;
-  text-transform: uppercase;
-  margin: 12px 0;
-}
-
-.custom-box p {
-  max-width: 650px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.custom-action { text-align: center; }
-
-.custom-action strong {
-  display: block;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 43px;
-  margin-bottom: 12px;
-}
-
-.free-label {
-  display: inline-block;
-  padding: 6px 10px;
-  background: white;
-  color: black;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  border-radius: 2px;
-}
-
-.setup-section { background: #0c0c0c; }
+.setup-section { background: #0d0d0d; }
 
 .setup-intro {
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 22px;
+  font-size: 13px;
+  margin-top: -22px;
+  margin-bottom: 28px;
 }
 
 .setup-legend {
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-.base-dot { background: white; }
-.pro-dot { background: #888; }
-
-.setup-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.setup-card {
-  padding: 22px;
+  gap: 9px;
   background: var(--panel);
   border: 1px solid var(--border);
+  padding: 12px 16px;
   border-radius: 5px;
-  transition: .2s ease;
+  font-size: 12px;
+  font-weight: 800;
 }
 
-.setup-card:hover { border-color: #888; transform: translateY(-4px); }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+.base-dot { background: var(--green-light); }
+.pro-dot { background: var(--gold); }
 
-.setup-card h3 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 29px;
-  text-transform: uppercase;
-  margin-bottom: 5px;
+.setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+.bike-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
 }
 
-.setup-card > p { color: var(--muted); font-size: 11px; margin-bottom: 17px; }
+.bike-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 22px;
+  background: linear-gradient(100deg, #164b30, #111);
+  border-bottom: 1px solid var(--border);
+}
 
-.setup-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.bike-card-header h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 29px; text-transform: uppercase; }
+.bike-card-header span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+
+.setup-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
 
 .setup-option {
   background: #191919;
   border: 1px solid var(--border);
-  padding: 13px;
-  border-radius: 4px;
+  padding: 16px;
+  border-radius: 5px;
 }
 
-.setup-option h4 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 21px;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
+.setup-option h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; text-transform: uppercase; margin-bottom: 3px; }
+.setup-option p { color: var(--muted); font-size: 11px; margin-bottom: 13px; }
+.setup-price { display: block; font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+.base-price { color: var(--green-light); }
+.pro-price { color: var(--gold); }
+.old-price { color: #888; font-size: 12px; text-decoration: line-through; margin-left: 5px; }
+.setup-option .btn { width: 100%; padding: 11px 8px; font-size: 10px; }
+.base-button { background: var(--green-light); color: #07150d; }
+.base-button:hover { background: #8af0b2; }
+.pro-button { background: #9b741f; color: white; }
+.pro-button:hover { background: #bd912d; }
 
-.setup-option p { color: var(--muted); font-size: 10px; margin-bottom: 10px; }
+.setup-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 25px; }
 
-.setup-price {
-  display: block;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 22px;
-  margin-bottom: 10px;
-}
+/* About */
 
-.base-price, .pro-price { color: white; }
-
-.setup-option .btn { width: 100%; padding: 10px 5px; font-size: 9px; }
-.base-button { background: white; color: black; }
-.pro-button { background: #333; color: white; border-color: #666; }
-.setup-note { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
-
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
 
 .about-visual {
-  min-height: 330px;
+  min-height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(140deg, rgba(255,255,255,.07), transparent), #151515;
+  background: linear-gradient(140deg, rgba(22,132,71,.25), transparent), #151515;
   border: 1px solid var(--border);
   border-radius: 8px;
 }
 
 .about-visual span {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(80px, 12vw, 140px);
+  font-size: clamp(70px, 12vw, 130px);
   font-weight: 900;
-  color: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.08);
 }
 
-.about-copy h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 54px;
-  text-transform: uppercase;
-  line-height: 1;
-  margin: 10px 0 18px;
-}
+.about-copy h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 54px; text-transform: uppercase; line-height: 1; margin: 10px 0 18px; }
+.about-copy p { color: var(--muted); font-size: 14px; margin-bottom: 15px; }
 
-.about-copy p { color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 15px; }
+/* FAQ */
 
 .faq-section { background: #0d0d0d; }
 .faq-list { max-width: 780px; margin: auto; }
@@ -445,11 +436,13 @@ nav a:hover, nav a.active { color: white; }
 }
 
 .faq-item summary { cursor: pointer; padding: 18px 20px; font-weight: 800; font-size: 13px; }
-.faq-item p { padding: 0 20px 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.faq-item p { padding: 0 20px 18px; color: var(--muted); font-size: 13px; }
+
+/* Contact */
 
 .contact-box {
   text-align: center;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,.06), transparent 70%), var(--panel);
+  background: radial-gradient(ellipse at center, rgba(22,132,71,.17), transparent 70%), var(--panel);
   border: 1px solid var(--border);
   padding: 55px 25px;
   border-radius: 8px;
@@ -463,24 +456,20 @@ nav a:hover, nav a.active { color: white; }
   margin: 12px 0;
 }
 
-.contact-box p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 550px;
-  margin: 0 auto 24px;
-  line-height: 1.7;
-}
+.contact-box p { color: var(--muted); font-size: 14px; max-width: 550px; margin: 0 auto 24px; }
+
+/* Payment notice */
 
 .payment-warning {
-  background: rgba(255,255,255,.04);
-  border-top: 1px solid rgba(255,255,255,.18);
-  border-bottom: 1px solid rgba(255,255,255,.18);
+  background: rgba(237,32,40,.12);
+  border-top: 1px solid rgba(237,32,40,.45);
+  border-bottom: 1px solid rgba(237,32,40,.45);
   padding: 24px 0;
   text-align: center;
 }
 
 .payment-warning h3 {
-  color: white;
+  color: #ff555b;
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 27px;
   text-transform: uppercase;
@@ -488,19 +477,11 @@ nav a:hover, nav a.active { color: white; }
   margin-bottom: 5px;
 }
 
-.payment-warning p {
-  color: #dedede;
-  font-size: 13px;
-  max-width: 720px;
-  margin: 0 auto 12px;
-  line-height: 1.6;
-}
+.payment-warning p { color: #dedede; font-size: 13px; max-width: 720px; margin: 0 auto 12px; }
 
-footer {
-  background: #050505;
-  border-top: 1px solid var(--border);
-  padding: 28px 0;
-}
+/* Footer */
+
+footer { background: #050505; border-top: 1px solid var(--border); padding: 28px 0; }
 
 .footer-content {
   display: flex;
@@ -511,9 +492,8 @@ footer {
 }
 
 .footer-content p { color: var(--muted); font-size: 11px; }
-
 .footer-links { display: flex; gap: 18px; font-size: 12px; color: #ccc; }
-.footer-links a:hover { color: white; }
+.footer-links a:hover { color: var(--green-light); }
 
 /* Order modal */
 
@@ -533,7 +513,7 @@ footer {
 .modal-content {
   width: min(460px, 100%);
   background: #151515;
-  border: 1px solid rgba(255,255,255,.35);
+  border: 1px solid rgba(85,220,145,.5);
   border-radius: 8px;
   padding: 28px;
   position: relative;
@@ -550,13 +530,7 @@ footer {
   cursor: pointer;
 }
 
-.modal-content h2 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 35px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
+.modal-content h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 35px; text-transform: uppercase; margin-bottom: 6px; }
 .modal-content > p { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
 
 .order-summary {
@@ -567,22 +541,10 @@ footer {
   margin-bottom: 18px;
 }
 
-.order-summary span {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
+.order-summary span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
 .order-summary strong { font-size: 17px; }
 
-.modal-content label {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  margin: 12px 0 6px;
-}
+.modal-content label { display: block; font-size: 11px; font-weight: 800; margin: 12px 0 6px; }
 
 .modal-content input, .modal-content select {
   width: 100%;
@@ -594,224 +556,11 @@ footer {
   outline: none;
 }
 
-.modal-content input:focus, .modal-content select:focus { border-color: white; }
+.modal-content input:focus, .modal-content select:focus { border-color: var(--green-light); }
 .modal-content .btn { width: 100%; margin-top: 18px; }
 .modal-small { color: var(--muted); font-size: 10px; text-align: center; margin-top: 12px; }
 
-/* Account window */
-
-.auth-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(0,0,0,.9);
-  backdrop-filter: blur(8px);
-}
-
-.auth-overlay.active { display: flex; }
-
-.auth-card {
-  width: min(440px, 100%);
-  position: relative;
-  padding: 34px;
-  background: #121212;
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 9px;
-  box-shadow: 0 20px 80px rgba(0,0,0,.55);
-  animation: authPop .25s ease both;
-}
-
-.auth-close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  border: 0;
-  background: none;
-  color: #aaa;
-  font-size: 28px;
-  cursor: pointer;
-}
-
-.auth-brand {
-  font: 900 31px 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-}
-
-.auth-brand span { color: #bdbdbd; }
-
-.auth-card h2 {
-  font: 800 38px 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  margin: 13px 0 3px;
-}
-
-.auth-subtitle { color: var(--muted); font-size: 12px; margin-bottom: 20px; }
-
-.auth-card label {
-  display: block;
-  margin: 13px 0 6px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.auth-card input {
-  width: 100%;
-  padding: 13px;
-  color: white;
-  background: #090909;
-  border: 1px solid #333;
-  border-radius: 4px;
-  outline: none;
-}
-
-.auth-card input:focus { border-color: white; }
-.auth-card .btn { width: 100%; margin-top: 19px; }
-
-.auth-switch {
-  border: 0;
-  background: none;
-  color: white;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  margin-top: 17px;
-}
-
-.auth-message { min-height: 18px; margin-top: 12px; color: #fff; font-size: 12px; }
-
-.auth-user { display: none; color: #fff; font-size: 12px; font-weight: 700; }
-.auth-user.active { display: inline-flex; align-items: center; gap: 10px; }
-
-.auth-user button {
-  border: 1px solid #444;
-  background: #171717;
-  color: #fff;
-  padding: 8px 10px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.auth-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 9px;
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 30px;
-  font-size: 9px;
-  letter-spacing: 1px;
-  white-space: nowrap;
-}
-
-.auth-status i {
-  width: 7px;
-  height: 7px;
-  display: inline-block;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 10px rgba(255,255,255,.8);
-}
-
-.auth-email {
-  color: #aaa;
-  max-width: 145px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.account-toast {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 500;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: min(360px, calc(100% - 32px));
-  padding: 15px 18px;
-  background: #f5f5f5;
-  color: #080808;
-  border: 1px solid white;
-  border-radius: 8px;
-  box-shadow: 0 15px 45px rgba(0,0,0,.5);
-  opacity: 0;
-  transform: translateY(18px);
-  pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease;
-}
-
-.account-toast.show { opacity: 1; transform: translateY(0); }
-
-.toast-check {
-  width: 29px;
-  height: 29px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  border-radius: 50%;
-  background: #080808;
-  color: white;
-  font-weight: 900;
-}
-
-.account-toast strong, .account-toast small { display: block; }
-.account-toast strong { font-size: 11px; letter-spacing: 1px; }
-.account-toast small { margin-top: 2px; color: #555; font-size: 11px; }
-
-.page-section { display: none; }
-.page-section.page-active { display: block; }
-.hero.page-active { display: flex; }
-
-nav a { position: relative; }
-
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 0;
-  height: 2px;
-  background: white;
-  transition: width .22s ease;
-}
-
-nav a:hover::after, nav a.active::after { width: 100%; }
-
-::selection { background: white; color: #080808; }
-
-.btn, .nav-button, .setup-card, .service-card, .custom-box {
-  transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
-}
-
-.btn-primary:hover, .nav-button:hover { box-shadow: 0 9px 28px rgba(255,255,255,.16); }
-
-.service-card:hover, .setup-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(255,255,255,.65);
-  box-shadow: 0 18px 40px rgba(0,0,0,.32);
-}
-
-.hero-content { animation: heroEnter .75s ease both; }
-
-@keyframes heroEnter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes authPop {
-  from { opacity: 0; transform: translateY(12px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @media (max-width: 800px) {
-  .navbar { position: relative; }
-  .menu-toggle { display: block; }
   nav {
     display: none;
     position: absolute;
@@ -823,30 +572,24 @@ nav a:hover::after, nav a.active::after { width: 100%; }
     border-bottom: 1px solid var(--border);
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
   }
 
   nav.open { display: flex; }
-  .nav-button { font-size: 9px; padding: 9px; }
+  .menu-toggle { display: block; }
+  .nav-button { display: none; }
   .services-grid { grid-template-columns: 1fr 1fr; }
   .custom-box, .about-grid { grid-template-columns: 1fr; }
   .custom-action { text-align: left; }
-  .auth-user.active { display: inline-flex; }
-  .auth-email { display: none; }
 }
 
 @media (max-width: 560px) {
-  .navbar { min-height: 68px; }
-  .logo { font-size: 21px; }
-  .nav-button { display: none; }
   .section { padding: 65px 0; }
   .hero { min-height: 570px; }
-  .hero h1 { font-size: clamp(58px, 16vw, 86px); }
   .services-grid, .setup-grid { grid-template-columns: 1fr; }
   .setup-options { grid-template-columns: 1fr 1fr; }
   .custom-box { padding: 25px; }
+
   .footer-content { flex-direction: column; align-items: flex-start; }
-  .auth-card { padding: 26px 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -856,61 +599,81 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   }
 }
 </style>
+
+<style id="cross-browser-fixes">
+  /* Cross-browser and small-screen safeguards */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { min-width: 320px; }
+  button, input, select { -webkit-appearance: none; appearance: none; }
+  button, a, summary { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px;
+  }
+  .modal { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .modal-content { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  @supports not (backdrop-filter: blur(1px)) { header { background: #080808; } }
+  @media (max-width: 560px) {
+    .setup-options { grid-template-columns: 1fr; }
+    .modal-content { padding: 24px 18px; }
+    .button-row .btn { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+
 </head>
 
 <body>
 
 <header>
   <div class="container navbar">
-    <a href="#home" data-page-link="home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
+    <a href="#home" class="logo">Madden co suspension</a>
 
     <nav id="navMenu">
-      <a href="#home" data-page-link="home">HOME</a>
-      <a href="#services" data-page-link="services">SERVICES</a>
-      <a href="#setups" data-page-link="setups">SETUPS</a>
-      <a href="#about" data-page-link="about">ABOUT</a>
-      <a href="#contact" data-page-link="contact">CONTACT</a>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#setups">Setups</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <span class="auth-user" id="authUser">
-      <span class="auth-status"><i></i> LOGGED IN</span>
-      <span id="authUserEmail" class="auth-email"></span>
-      <button id="logoutButton" type="button">LOG OUT</button>
-    </span>
-
-    <button class="nav-button" id="openAuth" type="button">LOG IN / SIGN UP</button>
     <a class="nav-button" href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">JOIN DISCORD</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navMenu" aria-expanded="false">☰</button>
   </div>
 </header>
 
+<noscript><div style="padding:16px;text-align:center;background:#222;color:#fff">Please enable JavaScript to use the setup shop and request buttons.</div></noscript>
+
 <main>
 
-<section class="hero page-section" id="home" data-page="home">
+<section class="hero" id="home">
   <div class="container">
     <div class="hero-content">
-      <div class="hero-tag">MADDEN CO SUSPENSION</div>
+      <div class="hero-tag">MX BIKES PERFORMANCE</div>
       <h1>BUILT TO <span>PERFORM.</span></h1>
       <p>
         Welcome to Madden Co Suspension. Find MX and SX setups for your
         favourite bikes, or contact us about custom creations.
       </p>
       <div class="button-row">
-        <a href="#setups" data-page-link="setups" class="btn btn-primary">SHOP SETUPS</a>
-        <a href="#services" data-page-link="services" class="btn btn-outline">OUR SERVICES</a>
+        <a href="#setups" class="btn btn-primary">SHOP SETUPS</a>
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-outline">JOIN DISCORD</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sponsor-strip page-section" data-page="home">
+<section class="sponsor-strip">
   <div class="container">
     <h3>WE'RE LOOKING FOR SPONSORS!</h3>
     <p>Interested in supporting Madden Co Suspension? Get in touch through our Discord.</p>
   </div>
 </section>
 
-<section class="section custom-offer page-section" data-page="home">
+<section class="section custom-offer">
   <div class="container">
     <div class="custom-box">
       <div>
@@ -930,7 +693,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   </div>
 </section>
 
-<section class="section page-section" id="services" data-page="services">
+<section class="section" id="services">
   <div class="container">
     <div class="section-heading">
       <span class="eyebrow">WHAT WE OFFER</span>
@@ -941,31 +704,31 @@ nav a:hover::after, nav a.active::after { width: 100%; }
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">🏁</div>
-        <h3>MX SETUPS</h3>
+        <h3>MX Setups</h3>
         <p>Bike setups made for motocross tracks and riding.</p>
       </div>
 
       <div class="service-card">
         <div class="service-icon">⚡</div>
-        <h3>SX SETUPS</h3>
+        <h3>SX Setups</h3>
         <p>Setups made with supercross riding in mind.</p>
       </div>
 
       <div class="service-card">
         <div class="service-icon">🎨</div>
-        <h3>CUSTOM CREATIONS</h3>
+        <h3>Custom Creations</h3>
         <p>Ask about custom gear and tracks. Custom practice requests are free.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section setup-section page-section" id="setups" data-page="setups">
+<section class="section setup-section" id="setups">
   <div class="container">
     <div class="section-heading">
-      <span class="eyebrow">MX & SX SETUPS</span>
+      <span class="eyebrow">MX BIKES SETUP SHOP</span>
       <h2>THE SETUP <span class="green">SHOP</span></h2>
-      <p>Choose your bike brand and select a Base or Pro setup.</p>
+      <p>Choose your bike brand and select a free Base or Pro setup.</p>
     </div>
 
     <p class="setup-intro">
@@ -973,23 +736,33 @@ nav a:hover::after, nav a.active::after { width: 100%; }
     </p>
 
     <div class="setup-legend">
-      <div class="legend-item"><span class="legend-dot base-dot"></span> BASE SETUPS — FREE</div>
-      <div class="legend-item"><span class="legend-dot pro-dot"></span> PRO SETUPS — $5.00 CAD</div>
+      <div class="legend-item">
+        <span class="legend-dot base-dot"></span>
+        BASE SETUPS — FREE
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot pro-dot"></span>
+        PRO SETUPS — $5.00 CAD
+      </div>
     </div>
 
     <div class="setup-grid" id="setupGrid"></div>
 
-    <p class="setup-note">Message us on Discord to arrange payment for Pro setups.</p>
+    <p class="setup-note">
+      Pro setups are $5.00 CAD. Message us on Discord to arrange payment.
+    </p>
   </div>
 </section>
 
-<section class="section page-section" id="about" data-page="about">
+<section class="section" id="about">
   <div class="container about-grid">
-    <div class="about-visual"><span>MCS</span></div>
+    <div class="about-visual">
+      <span>MCS</span>
+    </div>
 
     <div class="about-copy">
       <span class="eyebrow">ABOUT THE BRAND</span>
-      <h2>ABOUT <span class="green">MADDEN CO</span></h2>
+      <h2>ABOUT <span class="green">MADDEN CO SUSPENSION</span></h2>
       <p>
         Madden Co Suspension is focused on creating MX Bikes setups and
         custom content for the MX Bikes community.
@@ -1004,7 +777,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   </div>
 </section>
 
-<section class="section faq-section page-section" data-page="about">
+<section class="section faq-section">
   <div class="container">
     <div class="section-heading">
       <span class="eyebrow">NEED TO KNOW</span>
@@ -1039,14 +812,12 @@ nav a:hover::after, nav a.active::after { width: 100%; }
       </details>
 
       <details class="faq-item">
-        <summary>Where can I get updates?</summary>
-        <p>Join our Discord server for announcements, setup updates, and community news.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section class="section page-section" id="contact" data-page="contact">
+<section class="section" id="contact">
   <div class="container">
     <div class="contact-box">
       <span class="eyebrow">LET'S CONNECT</span>
@@ -1064,10 +835,11 @@ nav a:hover::after, nav a.active::after { width: 100%; }
 
 <section class="payment-warning" aria-label="Payment warning">
   <div class="container">
-    <h3>ONLINE PAYMENT CURRENTLY UNAVAILABLE</h3>
+    <h3>⚠ ONLINE PAYMENT CURRENTLY UNAVAILABLE</h3>
     <p>
-      Pro setups are $5.00 CAD. Online payment is currently unavailable,
-      so message me on Discord to arrange payment before placing a paid order.
+      Pro setups are $5.00 CAD.
+      Online payment is currently unavailable, so message me on Discord
+      to arrange payment before placing a paid order.
     </p>
     <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-primary">ARRANGE PAYMENT ON DISCORD</a>
   </div>
@@ -1075,285 +847,125 @@ nav a:hover::after, nav a.active::after { width: 100%; }
 
 <footer>
   <div class="container footer-content">
-    <a href="#home" data-page-link="home" class="logo">MADDEN CO <span>SUSPENSION</span></a>
+    <a href="#home" class="logo">Madden co suspension</a>
     <p>© <span id="year"></span> Madden Co Suspension. All rights reserved.</p>
     <div class="footer-links">
-      <a href="#home" data-page-link="home">Home</a>
-      <a href="#setups" data-page-link="setups">Setups</a>
+      <a href="#home">Home</a>
+      <a href="#setups">Setups</a>
       <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">Discord</a>
     </div>
   </div>
 </footer>
 
-<!-- Account login and sign-up window -->
-<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="auth-card">
-    <button class="auth-close" id="authClose" aria-label="Close">&times;</button>
-    <div class="auth-brand">MADDEN CO <span>SUSPENSION</span></div>
-    <h2 id="authTitle">WELCOME BACK</h2>
-    <p class="auth-subtitle" id="authSubtitle">Log in to your Madden Co account.</p>
+<!-- Setup request window -->
 
-    <form id="authForm">
-      <label for="authEmail">EMAIL</label>
-      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
 
-      <label for="authPassword">PASSWORD</label>
-      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+    <h2 id="modalTitle">REQUEST A SETUP</h2>
+    <p>Check your selection below, then continue to Discord to arrange your request.</p>
 
-      <button class="btn btn-primary" id="authSubmit" type="submit">LOG IN</button>
-    </form>
+    <div class="order-summary">
+      <span>Your selection</span>
+      <strong id="selectedSetup">Setup</strong>
+      <span style="margin-top:10px;">Price</span>
+      <strong id="selectedPrice">FREE</strong>
+    </div>
 
-    <button class="auth-switch" id="authSwitch" type="button">NEED AN ACCOUNT? SIGN UP</button>
-    <p class="auth-message" id="authMessage" aria-live="polite"></p>
+    <label for="engineSize">Bike / engine size</label>
+    <select id="engineSize">
+      <option value="125cc">125cc</option>
+      <option value="250cc">250cc</option>
+      <option value="250 2T">250 2T</option>
+      <option value="450cc">450cc</option>
+    </select>
+
+    <label for="customerName">Your name (optional)</label>
+    <input id="customerName" type="text" placeholder="Enter your name">
+
+    <label for="customerEmail">Email (optional)</label>
+    <input id="customerEmail" type="email" placeholder="Enter your email">
+
+    <button class="btn btn-primary" id="discordOrderButton" type="button">MESSAGE ON DISCORD</button>
+
+    <p class="modal-small" id="paymentModalNote">
+      Pro setup payment is currently arranged through Discord.
+    </p>
   </div>
 </div>
-
-<div class="account-toast" id="accountToast" role="status" aria-live="polite">
-  <span class="toast-check">✓</span>
-  <span>
-    <strong id="toastTitle">YOU'RE LOGGED IN</strong>
-    <small id="toastText">Welcome to Madden Co Suspension.</small>
-  </span>
-</div>
-
-<!-- Supabase account system -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const discordLink = "https://discord.gg/ghaRg8ARD";
 
-// Add your Supabase project URL and public anon key here.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-
-let supabaseClient = null;
-let authMode = "login";
-let selectedSetupDetails = null;
-let toastTimeout = null;
-
-if (
-  window.supabase &&
-  SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
-  SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_PUBLIC_KEY"
-) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
-
-const authOverlay = document.getElementById("authOverlay");
-const authForm = document.getElementById("authForm");
-const authMessage = document.getElementById("authMessage");
-const authSubmit = document.getElementById("authSubmit");
-const authSwitch = document.getElementById("authSwitch");
-
-function showAccountToast(title, message) {
-  const toast = document.getElementById("accountToast");
-  document.getElementById("toastTitle").textContent = title;
-  document.getElementById("toastText").textContent = message;
-
-  toast.classList.add("show");
-  clearTimeout(toastTimeout);
-
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 4000);
-}
-
-function setAuthMode(mode) {
-  authMode = mode;
-  const signup = mode === "signup";
-
-  document.getElementById("authTitle").textContent =
-    signup ? "CREATE ACCOUNT" : "WELCOME BACK";
-
-  document.getElementById("authSubtitle").textContent = signup
-    ? "Create an account for Madden Co Suspension."
-    : "Log in to your Madden Co account.";
-
-  authSubmit.textContent = signup ? "SIGN UP" : "LOG IN";
-
-  authSwitch.textContent = signup
-    ? "ALREADY HAVE AN ACCOUNT? LOG IN"
-    : "NEED AN ACCOUNT? SIGN UP";
-
-  document.getElementById("authPassword").autocomplete =
-    signup ? "new-password" : "current-password";
-
-  authMessage.textContent = "";
-}
-
-function openAuth() {
-  authOverlay.classList.add("active");
-  authMessage.textContent = "";
-}
-
-function closeAuth() {
-  authOverlay.classList.remove("active");
-}
-
-document.getElementById("openAuth").addEventListener("click", openAuth);
-document.getElementById("authClose").addEventListener("click", closeAuth);
-
-authOverlay.addEventListener("click", event => {
-  if (event.target === authOverlay) closeAuth();
-});
-
-authSwitch.addEventListener("click", () => {
-  setAuthMode(authMode === "login" ? "signup" : "login");
-});
-
-function updateAccountUI(user) {
-  const userArea = document.getElementById("authUser");
-  const emailLabel = document.getElementById("authUserEmail");
-  const loginButton = document.getElementById("openAuth");
-
-  if (user) {
-    emailLabel.textContent = user.email || "ACCOUNT";
-    userArea.classList.add("active");
-    loginButton.style.display = "none";
-  } else {
-    userArea.classList.remove("active");
-    emailLabel.textContent = "";
-    loginButton.style.display = "";
-  }
-}
-
-authForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!supabaseClient) {
-    authMessage.textContent =
-      "Accounts aren't connected yet. Add your Supabase URL and public key to enable sign-in.";
-    return;
-  }
-
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-
-  authSubmit.disabled = true;
-  authSubmit.textContent = authMode === "signup" ? "CREATING ACCOUNT..." : "LOGGING IN...";
-  authMessage.textContent = "";
-
-  try {
-    let result;
-
-    if (authMode === "signup") {
-      result = await supabaseClient.auth.signUp({ email, password });
-
-      if (result.error) throw result.error;
-
-      if (result.data.session && result.data.user) {
-        updateAccountUI(result.data.user);
-        closeAuth();
-        showAccountToast(
-          "ACCOUNT CREATED",
-          `You're logged in as ${result.data.user.email || email}.`
-        );
-      } else {
-        authMessage.textContent =
-          "Account created! Check your email to confirm your account, then log in.";
-      }
-    } else {
-      result = await supabaseClient.auth.signInWithPassword({ email, password });
-
-      if (result.error) throw result.error;
-
-      updateAccountUI(result.data.user);
-      closeAuth();
-      showAccountToast(
-        "YOU'RE LOGGED IN",
-        `Welcome to Madden Co, ${result.data.user.email || "rider"}!`
-      );
-    }
-  } catch (error) {
-    authMessage.textContent = error.message || "Something went wrong. Please try again.";
-  } finally {
-    authSubmit.disabled = false;
-    authSubmit.textContent = authMode === "signup" ? "SIGN UP" : "LOG IN";
-  }
-});
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  if (!supabaseClient) return;
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    showAccountToast("LOG OUT ERROR", error.message);
-    return;
-  }
-
-  updateAccountUI(null);
-  showAccountToast("YOU'RE LOGGED OUT", "See you next time!");
-});
-
-async function checkExistingSession() {
-  if (!supabaseClient) return;
-
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (!error && data.session?.user) {
-    updateAccountUI(data.session.user);
-  }
-
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    updateAccountUI(session?.user || null);
-  });
-}
-
-checkExistingSession();
-
-// Bike setup shop.
 const bikeBrands = [
-  "YAMAHA",
   "KTM",
-  "KAWASAKI",
-  "HONDA",
-  "SUZUKI",
-  "HUSQVARNA",
-  "GASGAS",
-  "BETA",
-  "TM RACING",
-  "STARK VARG"
+  "Yamaha",
+  "Honda",
+  "Kawasaki",
+  "Suzuki",
+  "Husqvarna",
+  "GasGas",
+  "Beta",
+  "Stark Varg"
 ];
 
 const setupGrid = document.getElementById("setupGrid");
+const orderModal = document.getElementById("orderModal");
 
+let currentSelection = null;
+
+const PRO_PRICE = "$5.00 CAD";
+
+// Create all bike setup cards.
 bikeBrands.forEach(brand => {
-  const card = document.createElement("div");
-  card.className = "setup-card";
+  const card = document.createElement("article");
+  card.className = "bike-card";
 
   card.innerHTML = `
-    <h3>${brand}</h3>
-    <p>Choose your setup type.</p>
+    <div class="bike-card-header">
+      <h3>${brand}</h3>
+      <span>MX BIKES</span>
+    </div>
 
     <div class="setup-options">
       <div class="setup-option">
-        <h4>BASE</h4>
-        <p>Free setup</p>
-        <span class="setup-price base-price">FREE</span>
-        <button class="btn base-button" type="button"
-          data-brand="${brand}" data-type="BASE" data-discipline="MX">
-          MX
-        </button>
-        <button class="btn base-button" type="button"
-          data-brand="${brand}" data-type="BASE" data-discipline="SX"
-          style="margin-top:6px;">
-          SX
+        <h4>Base MX</h4>
+        <p>Free motocross setup</p>
+        <strong class="setup-price base-price">FREE</strong>
+        <button class="btn base-button" data-brand="${brand}" data-type="MX" data-level="Base">
+          GET BASE
         </button>
       </div>
 
       <div class="setup-option">
-        <h4>PRO</h4>
-        <p>Detailed setup</p>
-        <span class="setup-price pro-price">$5.00</span>
-        <button class="btn pro-button" type="button"
-          data-brand="${brand}" data-type="PRO" data-discipline="MX">
-          MX
+        <h4>Base SX</h4>
+        <p>Free supercross setup</p>
+        <strong class="setup-price base-price">FREE</strong>
+        <button class="btn base-button" data-brand="${brand}" data-type="SX" data-level="Base">
+          GET BASE
         </button>
-        <button class="btn pro-button" type="button"
-          data-brand="${brand}" data-type="PRO" data-discipline="SX"
-          style="margin-top:6px;">
-          SX
+      </div>
+
+      <div class="setup-option">
+        <h4>Pro MX</h4>
+        <p>Pro motocross setup</p>
+        <strong class="setup-price pro-price">
+          $5.00 CAD
+        </strong>
+        <button class="btn pro-button" data-brand="${brand}" data-type="MX" data-level="Pro">
+          GET PRO
+        </button>
+      </div>
+
+      <div class="setup-option">
+        <h4>Pro SX</h4>
+        <p>Pro supercross setup</p>
+        <strong class="setup-price pro-price">
+          $5.00 CAD
+        </strong>
+        <button class="btn pro-button" data-brand="${brand}" data-type="SX" data-level="Pro">
+          GET PRO
         </button>
       </div>
     </div>
@@ -1362,111 +974,131 @@ bikeBrands.forEach(brand => {
   setupGrid.appendChild(card);
 });
 
+// Open the request window with the selected setup.
 setupGrid.addEventListener("click", event => {
   const button = event.target.closest("button[data-brand]");
   if (!button) return;
 
-  selectedSetupDetails = {
+  currentSelection = {
     brand: button.dataset.brand,
     type: button.dataset.type,
-    discipline: button.dataset.discipline
+    level: button.dataset.level
   };
 
+  const engineSizeSelect = document.getElementById("engineSize");
+  const isStarkVarg = currentSelection.brand === "Stark Varg";
+
+  engineSizeSelect.innerHTML = isStarkVarg
+    ? '<option value="Stark Varg (Electric)">Stark Varg (Electric)</option>'
+    : '<option value="125cc">125cc</option><option value="250cc">250cc</option><option value="250 2T">250 2T</option><option value="450cc">450cc</option>';
+
   document.getElementById("selectedSetup").textContent =
-    `${selectedSetupDetails.brand} — ${selectedSetupDetails.discipline} — ${selectedSetupDetails.type}`;
+    `${currentSelection.brand} ${currentSelection.level} ${currentSelection.type}`;
+
+  const isPro = currentSelection.level === "Pro";
 
   document.getElementById("selectedPrice").textContent =
-    selectedSetupDetails.type === "PRO" ? "$5.00 CAD" : "FREE";
+    isPro ? PRO_PRICE : "FREE";
 
-  document.getElementById("paymentModalNote").textContent =
-    selectedSetupDetails.type === "PRO"
-      ? "Pro setup payment is currently arranged through Discord."
-      : "This Base setup is free.";
+  document.getElementById("paymentModalNote").textContent = isPro
+    ? "Pro setup selected for $5.00 CAD. Message on Discord to arrange payment."
+    : "This Base setup is free. Message me on Discord to request it.";
 
-  document.getElementById("orderModal").classList.add("active");
+  orderModal.classList.add("active");
 });
 
-function closeOrderModal() {
-  document.getElementById("orderModal").classList.remove("active");
-}
-
-document.getElementById("modalClose").addEventListener("click", closeOrderModal);
-
-document.getElementById("orderModal").addEventListener("click", event => {
-  if (event.target.id === "orderModal") closeOrderModal();
-});
-
+// Continue to Discord with the selection ready to copy.
 document.getElementById("discordOrderButton").addEventListener("click", () => {
-  if (!selectedSetupDetails) return;
+  if (!currentSelection) return;
 
   const name = document.getElementById("customerName").value.trim();
   const email = document.getElementById("customerEmail").value.trim();
   const engineSize = document.getElementById("engineSize").value;
 
-  const message = [
-    "Hi! I would like to request a Madden Co Suspension setup.",
-    `Brand: ${selectedSetupDetails.brand}`,
-    `Discipline: ${selectedSetupDetails.discipline}`,
-    `Setup: ${selectedSetupDetails.type}`,
-    `Engine size: ${engineSize}`,
-    `Name: ${name || "Not provided"}`,
-    `Email: ${email || "Not provided"}`,
-    `Price: ${selectedSetupDetails.type === "PRO" ? "$5.00 CAD" : "FREE"}`
-  ].join("\n");
+  const isPro = currentSelection.level === "Pro";
+  const price = isPro ? PRO_PRICE : "FREE";
 
-  window.open(discordLink, "_blank", "noopener");
-  closeOrderModal();
+  const orderText =
+    `Madden Co Suspension setup request\n` +
+    `Bike brand: ${currentSelection.brand}\n` +
+    `Bike / engine size: ${engineSize}\n` +
+    `Setup: ${currentSelection.level} ${currentSelection.type}\n` +
+    `Price: ${price}\n` +
+    
+    `Name: ${name || "Not provided"}\n` +
+    `Email: ${email || "Not provided"}`;
 
-  // The message is also copied so it can be pasted into Discord.
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(message).then(() => {
-      showAccountToast("REQUEST COPIED", "Paste your setup request into Discord.");
-    }).catch(() => {
-      showAccountToast("DISCORD OPENED", "Send your setup request in the server.");
-    });
-  } else {
-    showAccountToast("DISCORD OPENED", "Send your setup request in the server.");
+  // Copy the request where clipboard access is available; otherwise show it in a prompt.
+  let copied = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      navigator.clipboard.writeText(orderText).then(() => {
+        alert("Your setup request was copied. Paste it into our Discord message!");
+      }).catch(() => {
+        window.prompt("Copy your setup request, then paste it into Discord:", orderText);
+      });
+      copied = true;
+    } catch (error) {
+      copied = false;
+    }
+  }
+  if (!copied) {
+    window.prompt("Copy your setup request, then paste it into Discord:", orderText);
+  }
+
+  // Open Discord directly from the user's click so popup blockers are less likely to stop it.
+  const discordWindow = window.open(discordLink, "_blank", "noopener,noreferrer");
+  if (!discordWindow) {
+    window.location.href = discordLink;
+  }
+  orderModal.classList.remove("active");
+});
+
+// Close the request window.
+document.getElementById("modalClose").addEventListener("click", () => {
+  orderModal.classList.remove("active");
+});
+
+orderModal.addEventListener("click", event => {
+  if (event.target === orderModal) {
+    orderModal.classList.remove("active");
   }
 });
 
-// Navigation: each menu item displays its own page.
-function showPage(pageName, updateAddress = true) {
-  const validPages = ["home", "services", "setups", "about", "contact"];
-  const page = validPages.includes(pageName) ? pageName : "home";
-
-  document.querySelectorAll(".page-section").forEach(section => {
-    section.classList.toggle("page-active", section.dataset.page === page);
-  });
-
-  document.querySelectorAll("[data-page-link]").forEach(link => {
-    link.classList.toggle("active", link.dataset.pageLink === page);
-  });
-
-  document.getElementById("navMenu").classList.remove("open");
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  if (updateAddress) {
-    history.replaceState(null, "", "#" + page);
-  }
-}
-
-document.querySelectorAll("[data-page-link]").forEach(link => {
+// Reliable section navigation for desktop and mobile.
+// Keep native hash URLs, but explicitly scroll to the matching section.
+document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
+    const targetId = link.getAttribute("href").slice(1);
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
     event.preventDefault();
-    showPage(link.dataset.pageLink);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.location.hash !== `#${targetId}`) {
+      history.replaceState(null, "", `#${targetId}`);
+    }
+
+    const menu = document.getElementById("navMenu");
+    menu.classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
   });
 });
-
-window.addEventListener("hashchange", () => {
-  showPage(location.hash.slice(1), false);
-});
-
-showPage(location.hash.slice(1) || "home", false);
 
 // Mobile navigation.
 document.getElementById("menuToggle").addEventListener("click", () => {
-  document.getElementById("navMenu").classList.toggle("open");
+  const menu = document.getElementById("navMenu");
+  const isOpen = menu.classList.toggle("open");
+  document.getElementById("menuToggle").setAttribute("aria-expanded", String(isOpen));
+});
+
+// Close the request dialog with Escape, as expected in desktop browsers.
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    orderModal.classList.remove("active");
+    document.getElementById("navMenu").classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  }
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -1474,3 +1106,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 </body>
 </html>
+```
