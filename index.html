@@ -126,17 +126,15 @@ header {
   font-size: 25px;
 }
 
-/* HERO */
+/* HERO - NO BIKE IMAGE */
 
 .hero {
   min-height: 610px;
   display: flex;
   align-items: center;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.97),rgba(0,0,0,.55),rgba(0,0,0,.2)),
-    linear-gradient(0deg,#090909,transparent 35%),
-    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85')
-    center 55% / cover;
+    radial-gradient(ellipse at 78% 45%, rgba(196,198,200,.12), transparent 38%),
+    linear-gradient(110deg, #080808 0%, #151515 55%, #090909 100%);
 }
 
 .hero-content {
@@ -344,9 +342,8 @@ section { padding: 95px 0; }
 
 .promo {
   background:
-    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.7)),
-    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=80')
-    center / cover;
+    radial-gradient(ellipse at 80% 50%, rgba(196,198,200,.10), transparent 42%),
+    linear-gradient(110deg, #090909 0%, #171717 55%, #080808 100%);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding: 100px 0;
