@@ -126,13 +126,22 @@ header {
   font-size: 25px;
 }
 
-/* HERO - SOLID BLACK */
+/* HERO */
 
 .hero {
   min-height: 610px;
   display: flex;
   align-items: center;
   background: #000000 !important;
+  background-image: none !important;
+}
+
+.hero::before,
+.hero::after,
+.promo::before,
+.promo::after {
+  content: none !important;
+  background: none !important;
   background-image: none !important;
 }
 
@@ -337,7 +346,7 @@ section { padding: 95px 0; }
   line-height: 1.8;
 }
 
-/* PROMO - SOLID BLACK */
+/* PROMO */
 
 .promo {
   background: #000000 !important;
@@ -540,7 +549,7 @@ footer {
     </nav>
 
     <div class="nav-actions">
-      <a class="btn btn-outline" href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener">Discord</a>
+      <a class="btn btn-outline" href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">Discord</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
     </div>
 
@@ -548,8 +557,6 @@ footer {
 </header>
 
 <main>
-
-<!-- HERO -->
 
 <section class="hero" id="home">
   <div class="container">
@@ -571,14 +578,12 @@ footer {
 
       <div class="hero-buttons">
         <a href="#setups" class="btn">Explore Setups ↗</a>
-        <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn btn-outline">Join Our Discord</a>
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn btn-outline">Join Our Discord</a>
       </div>
 
     </div>
   </div>
 </section>
-
-<!-- INFO -->
 
 <div class="info-strip">
   <div class="container info-grid">
@@ -587,8 +592,6 @@ footer {
     <div class="info-item"><span>03 /</span> Built Around Riders</div>
   </div>
 </div>
-
-<!-- SETUPS -->
 
 <section id="setups">
   <div class="container">
@@ -620,8 +623,6 @@ footer {
   </div>
 </section>
 
-<!-- PROMO -->
-
 <div class="promo">
   <div class="container">
 
@@ -638,14 +639,12 @@ footer {
       happening at Madden Co Suspension.
     </p>
 
-    <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn">
+    <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn">
       Get Connected ↗
     </a>
 
   </div>
 </div>
-
-<!-- SERVICES -->
 
 <section id="services">
   <div class="container">
@@ -670,7 +669,7 @@ footer {
           Custom MX Bikes gear created with attention to detail.
           More designs coming soon.
         </p>
-        <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn" style="width:max-content">
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn" style="width:max-content">
           Request Gear ↗
         </a>
       </div>
@@ -682,7 +681,7 @@ footer {
           Tracks and environments currently being developed.
           Follow our progress and upcoming releases.
         </p>
-        <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn" style="width:max-content">
+        <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn" style="width:max-content">
           Track Updates ↗
         </a>
       </div>
@@ -690,8 +689,6 @@ footer {
     </div>
   </div>
 </section>
-
-<!-- PARTNERS -->
 
 <section class="sponsors" id="sponsors">
   <div class="container">
@@ -707,14 +704,12 @@ footer {
       Interested in working with us? Reach out through Discord.
     </p>
 
-    <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn" style="margin-top:20px">
+    <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn" style="margin-top:20px">
       Become a Partner
     </a>
 
   </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="discord" id="contact">
   <div class="container">
@@ -728,7 +723,7 @@ footer {
       Our Discord is the place to be.
     </p>
 
-    <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener" class="btn">
+    <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener" class="btn">
       Join Madden Co Discord ↗
     </a>
 
@@ -736,8 +731,6 @@ footer {
 </section>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer>
   <div class="container footer-content">
@@ -754,15 +747,13 @@ footer {
       <a href="#home">Home</a>
       <a href="#setups">Setups</a>
       <a href="#services">Services</a>
-      <a href="https://discord.gg/fZJwkmnrM" target="_blank" rel="noopener">Discord</a>
+      <a href="https://discord.gg/ghaRg8ARD" target="_blank" rel="noopener">Discord</a>
     </div>
 
   </div>
 </footer>
 
 <script>
-
-/* YEAR */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
@@ -818,8 +809,6 @@ function renderSetups(category) {
 
   bikes.forEach(bike => {
 
-    // FREE BASE SETUP
-
     const baseCard = document.createElement("article");
     baseCard.className = "setup-card";
 
@@ -846,11 +835,8 @@ function renderSetups(category) {
     baseButton.textContent = "Get Setup";
 
     baseButton.addEventListener("click", () => {
-      const message =
-        `Hi! I'd like the FREE ${bike.name} ${category.toUpperCase()} Base Setup.`;
-
       window.open(
-        "https://discord.gg/fZJwkmnrM",
+        "https://discord.gg/ghaRg8ARD",
         "_blank",
         "noopener"
       );
@@ -865,8 +851,6 @@ function renderSetups(category) {
     baseCard.appendChild(baseBottom);
 
     setupGrid.appendChild(baseCard);
-
-    // PAID PRO SETUP
 
     const proCard = document.createElement("article");
     proCard.className = "setup-card";
@@ -894,11 +878,8 @@ function renderSetups(category) {
     proButton.textContent = "Get Pro Setup";
 
     proButton.addEventListener("click", () => {
-      const message =
-        `Hi! I'd like to purchase the $5 CAD ${bike.name} ${category.toUpperCase()} Pro Setup.`;
-
       window.open(
-        "https://discord.gg/fZJwkmnrM",
+        "https://discord.gg/ghaRg8ARD",
         "_blank",
         "noopener"
       );
